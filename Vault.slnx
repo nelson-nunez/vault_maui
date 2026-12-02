@@ -1,0 +1,34 @@
+<Solution>
+  <Folder Name="/.claude/">
+    <File Path=".claude/settings.json" />
+  </Folder>
+  <Folder Name="/.claude/commands/">
+    <File Path=".claude/commands/sdd-spec.md" />
+    <File Path=".claude/commands/sdd-plan.md" />
+    <File Path=".claude/commands/sdd-tasks.md" />
+    <File Path=".claude/commands/sdd-implement.md" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/architecture.md" />
+    <File Path="docs/conventions.md" />
+  </Folder>
+  <Folder Name="/docs/decisions/">
+    <File Path="docs/decisions/0000-template.md" />
+    <File Path="docs/decisions/0001-core-library-for-testing.md" />
+    <File Path="docs/decisions/0002-encryption-scheme.md" />
+  </Folder>
+  <Folder Name="/Elementos de la solución/">
+    <File Path="CLAUDE.md" />
+    <File Path="estructura.md" />
+  </Folder>
+  <Folder Name="/specs/">
+    <File Path="specs/constitution.md" />
+  </Folder>
+  <Folder Name="/specs/features/" />
+  <Folder Name="/specs/templates/">
+    <File Path="specs/templates/spec.md" />
+    <File Path="specs/templates/plan.md" />
+    <File Path="specs/templates/tasks.md" />
+  </Folder>
+  <Project Path="Vault/Vault.csproj" />
+</Solution>

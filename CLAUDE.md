@@ -1,0 +1,66 @@
+# Vault
+
+App .NET MAUI para guardar contenido cifrado en el dispositivo. Sin backend ni red.
+
+## Stack
+
+- .NET 10, MAUI, `net10.0-android`, `net10.0-windows10.0.19041.0`. Solo Android y Windows.
+- MVVM con `CommunityToolkit.Mvvm`, DI en `MauiProgram.cs`, navegación Shell.
+- SQLite con `sqlite-net-pcl`, cifrado con `System.Security.Cryptography`, tests con xUnit.
+
+**Estado actual**: solo existe la plantilla MAUI en `Vault/`. `Vault.Core`, `Vault.Tests` y los paquetes todavía no existen; no hay specs creadas.
+
+## Estructura
+
+```
+Vault.slnx
+CLAUDE.md
+.claude/commands/     comandos del flujo SDD
+specs/
+  constitution.md     principios no negociables
+  templates/          plantillas de spec, plan y tasks
+  features/NNN-name/  spec.md, plan.md, tasks.md
+docs/
+  architecture.md     capas, plataformas, datos
+  conventions.md      código, errores, accesibilidad, localización, tests
+  decisions/          ADR
+Vault/                app MAUI: Views, servicios de plataforma, Platforms/, Resources/
+Vault.Core/           (pendiente) Models, Services, ViewModels
+Vault.Tests/          (pendiente) xUnit
+```
+
+## Comandos
+
+Desde la raíz del repo.
+
+| Acción | Comando |
+|---|---|
+| Compilar Windows | `dotnet build Vault/Vault.csproj -f net10.0-windows10.0.19041.0` |
+| Compilar Android | `dotnet build Vault/Vault.csproj -f net10.0-android` |
+| Ejecutar en Windows | `dotnet run --project Vault/Vault.csproj -f net10.0-windows10.0.19041.0` |
+| Ejecutar en Android (emulador o dispositivo) | `dotnet build Vault/Vault.csproj -t:Run -f net10.0-android` |
+| Tests (cuando exista `Vault.Tests`) | `dotnet test Vault.Tests/Vault.Tests.csproj` |
+
+Los dos comandos de compilación se verificaron el 2026-12-02 (SDK 11.0.100). Los de ejecución no se probaron todavía.
+## Reglas de arquitectura
+
+- `Vault` depende de `Vault.Core`; `Vault.Core` no referencia MAUI.
+- Views sin lógica: enlazan a ViewModels. ViewModels no usan `Shell`, `SecureStorage` ni otras APIs de MAUI: van detrás de interfaces.
+- Detalle en `docs/architecture.md` y `docs/conventions.md`.
+
+## Seguridad
+
+Lee `specs/constitution.md` antes de tocar cifrado, almacenamiento, bloqueo, logs o permisos. Prevalece sobre cualquier spec.
+
+## Flujo SDD
+
+1. `/sdd-spec` escribe `spec.md` en `Borrador`. Solo el usuario la pasa a `Aprobada`.
+2. `/sdd-plan` escribe `plan.md`.
+3. `/sdd-tasks` escribe `tasks.md`.
+4. `/sdd-implement` implementa una tarea cada vez. Con todas hechas y los criterios verificados, la spec pasa a `Implementada`.
+
+- Sin spec `Aprobada` no se escribe código de producción.
+- Si el código debe diverger de la spec o del plan, se actualiza primero el documento y se avisa.
+- Un arreglo sin cambio de comportamiento no necesita spec: basta un test que lo reproduzca.
+- Los archivos nuevos de `specs/` y `docs/` se añaden a `Vault.slnx`.
+- Commit o push solo si el usuario lo pide.
