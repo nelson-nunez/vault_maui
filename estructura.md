@@ -30,7 +30,7 @@ Vault es una app .NET MAUI para **guardar contenido cifrado en el dispositivo**.
 | `CommunityToolkit.Mvvm`, `sqlite-net-pcl`, xUnit | No instalados |
 | Specs en `specs/features/` | Ninguna |
 | ADR-0001 y ADR-0002 | `Propuesta`, sin aceptar |
-| Git | Rama `main`, sin commits |
+| Git | Rama principal `main`, remoto `origin` en GitHub |
 
 ### Stack
 
@@ -48,6 +48,7 @@ Vault_Maui/
 ├── CLAUDE.md                    instrucciones del proyecto para el agente
 ├── estructura.md                este documento
 ├── Vault.slnx                   solución (incluye también documentos y harness)
+├── .gitignore                   .vs/
 ├── .claude/
 │   ├── settings.json            permisos
 │   └── commands/                sdd-spec, sdd-plan, sdd-tasks, sdd-implement
@@ -211,6 +212,13 @@ Reglas transversales:
 - Un arreglo sin cambio de comportamiento no necesita spec: basta un test que lo reproduzca.
 - Los archivos nuevos de `specs/` y `docs/` se añaden a `Vault.slnx`.
 - Commit o push solo si el usuario lo pide.
+- Si cambian el stack, la estructura, el harness o el flujo, se actualizan `CLAUDE.md` y este documento.
+
+### Git
+
+- Repositorio Git con rama principal `main` y remoto `origin` en GitHub.
+- Antes de cambiar o borrar archivos se revisa `git status`; después, `git diff` y los archivos sin seguimiento.
+- `bin/`, `obj/`, `.vs/` y `*.user` no se versionan.
 
 ### Comandos de verificación
 
@@ -226,12 +234,13 @@ Desde la raíz del repo.
 | Vulnerabilidades | `dotnet list <proyecto> package --vulnerable --include-transitive` |
 
 Según `CLAUDE.md`, los dos comandos de compilación se verificaron el 2026-12-02 con el SDK 11.0.100; los de ejecución no se han probado.
+
 ### Controles: qué es automático y qué no
 
 | Control | Cómo se aplica hoy |
 |---|---|
 | Spec aprobada antes de programar | Instrucción escrita; ningún hook lo impide |
-| Cumplimiento de la constitución | Revisión del diff por el agente |
+| Cumplimiento de la constitución | El agente revisa `git status`, `git diff` y los archivos sin seguimiento |
 | Compilación y tests | El agente los ejecuta en `/sdd-implement` |
 | Comprobaciones manuales | Las confirma el usuario |
 | Integración continua | No existe |
@@ -370,7 +379,6 @@ Crea `VaultHeader` en formato v1 (ADR-0002, que debe estar aceptado).
 - Aceptar o cambiar ADR-0001 y ADR-0002, incluida la elección entre PBKDF2 y Argon2id.
 - Crear `Vault.Core` y `Vault.Tests`. Hasta entonces el paso de tests de `/sdd-implement` no puede ejecutarse, así que deben ser las primeras tareas.
 - Sustituir `ApplicationId` (`com.companyname.vault`).
-- Añadir un `.gitignore` en la raíz antes del primer commit: `.vs/` de la raíz no está cubierto por `Vault/.gitignore`.
 
 ### Para automatizar más (opcional)
 

@@ -15,6 +15,9 @@ App .NET MAUI para guardar contenido cifrado en el dispositivo. Sin backend ni r
 ```
 Vault.slnx
 CLAUDE.md
+estructura.md         resumen de app, arquitectura, harness y redacción de specs
+.gitignore            raíz; Vault/.gitignore cubre bin/ y obj/
+.claude/settings.json permisos
 .claude/commands/     comandos del flujo SDD
 specs/
   constitution.md     principios no negociables
@@ -42,6 +45,14 @@ Desde la raíz del repo.
 | Tests (cuando exista `Vault.Tests`) | `dotnet test Vault.Tests/Vault.Tests.csproj` |
 
 Los dos comandos de compilación se verificaron el 2026-12-02 (SDK 11.0.100). Los de ejecución no se probaron todavía.
+
+## Git
+
+- Repositorio Git con rama principal `main` y remoto `origin` en GitHub.
+- Antes de cambiar o borrar archivos, revisa `git status`; después, revisa `git diff` y los archivos sin seguimiento.
+- `bin/`, `obj/`, `.vs/` y `*.user` no se versionan.
+- Commit o push solo si el usuario lo pide.
+
 ## Reglas de arquitectura
 
 - `Vault` depende de `Vault.Core`; `Vault.Core` no referencia MAUI.
@@ -63,4 +74,4 @@ Lee `specs/constitution.md` antes de tocar cifrado, almacenamiento, bloqueo, log
 - Si el código debe diverger de la spec o del plan, se actualiza primero el documento y se avisa.
 - Un arreglo sin cambio de comportamiento no necesita spec: basta un test que lo reproduzca.
 - Los archivos nuevos de `specs/` y `docs/` se añaden a `Vault.slnx`.
-- Commit o push solo si el usuario lo pide.
+- Si cambian el stack, la estructura, el harness o el flujo, actualiza `CLAUDE.md` y `estructura.md`.
