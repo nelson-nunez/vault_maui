@@ -1,6 +1,6 @@
 # 001 — Base del proyecto
 
-- **Estado**: Borrador
+- **Estado**: Aprobada
 - **Fecha**: 2026-12-03
 - **Depende de**: ADR-0001
 
@@ -52,7 +52,7 @@ No guarda datos. Aplica la constitución §1 y §6.
 
 ## Preguntas abiertas
 
-- Identificador de la app: se propone `com.vaultapp.hidden`. Cambiarlo después de publicar crea una app distinta.
+- Ninguna.
 
 ## Riesgos para el plan
 

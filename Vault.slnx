@@ -29,6 +29,8 @@
   <Folder Name="/specs/features/" />
   <Folder Name="/specs/features/001-project-foundation/">
     <File Path="specs/features/001-project-foundation/spec.md" />
+    <File Path="specs/features/001-project-foundation/plan.md" />
+    <File Path="specs/features/001-project-foundation/tasks.md" />
   </Folder>
   <Folder Name="/specs/features/002-settings-localization-theme/">
     <File Path="specs/features/002-settings-localization-theme/spec.md" />

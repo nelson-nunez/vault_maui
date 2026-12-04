@@ -1,0 +1,15 @@
+# Tareas — 001 Base del proyecto
+
+Se hacen en orden. Cada tarea deja el proyecto compilando y los tests en verde.
+
+| # | Tarea | Criterios | Verificación | Estado |
+|---|---|---|---|---|
+| 1 | Crear `Vault.Core` y `Vault.Tests` con sus paquetes, `INavigationService` y tests | CA-01, CA-02, CA-03 | `dotnet test Vault.Tests/Vault.Tests.csproj` | ☐ |
+| 2 | Navegación Shell, DI, pantalla provisional y retirada de la plantilla | CA-05, CA-06 | Compilar los dos targets; abrir la app | ☐ |
+| 3 | `ApplicationId` y manifiesto Android | CA-07 | Inspeccionar el manifiesto de Release | ☐ |
+| 4 | Revisar paquetes, compilación completa y documentos de estado | CA-04, CA-05 | `dotnet list <proyecto> package --vulnerable --include-transitive` | ☐ |
+
+## Verificaciones manuales
+
+| Fecha | Plataforma | Criterio | Resultado |
+|---|---|---|---|
