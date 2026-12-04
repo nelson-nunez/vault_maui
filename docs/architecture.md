@@ -1,6 +1,6 @@
 # Arquitectura
 
-Estructura objetivo, todavía no creada (ADR-0001).
+Proyectos creados en la spec 001 (ADR-0001); las capas se completan con cada spec.
 
 ## Proyectos y capas
 

@@ -26,18 +26,19 @@ Vault es una app .NET MAUI para **ocultar fotos, videos y archivos en el disposi
 
 | Elemento | Estado |
 |---|---|
-| App `Vault/` | Plantilla MAUI sin modificar: pantalla "Hello, World!" con un contador |
-| `Vault.Core`, `Vault.Tests` | No existen |
-| `CommunityToolkit.Mvvm`, `sqlite-net-pcl`, xUnit | No instalados |
-| Specs en `specs/features/` | 001 `Aprobada`; 002–020 en `Borrador`; orden en `specs/roadmap.md` |
+| App `Vault/` | Pantalla provisional «Vault», navegación Shell y DI |
+| `Vault.Core`, `Vault.Tests` | Creados; `INavigationService`, rutas y 2 tests |
+| `CommunityToolkit.Mvvm`, `sqlite-net-pcl`, xUnit | Instalados |
+| Specs en `specs/features/` | 001 `Aprobada`, verificaciones manuales pendientes; 002–020 en `Borrador`; orden en `specs/roadmap.md` |
 | ADR | 0001 y 0002 `Aceptada` |
 | Git | Rama principal `main`, remoto `origin` en GitHub |
 
 ### Stack
 
 - .NET 10 y MAUI. Targets: `net10.0-android`, `net10.0-windows10.0.19041.0`. La app se enfoca solo en Android y Windows.
-- Paquetes referenciados hoy: `Microsoft.Maui.Controls` (`$(MauiVersion)`) y `Microsoft.Extensions.Logging.Debug` 10.0.0.
-- Previstos: `CommunityToolkit.Mvvm`, `sqlite-net-pcl`, xUnit. `System.Security.Cryptography` solo para el verificador del PIN.
+- App: `Microsoft.Maui.Controls` (`$(MauiVersion)`) y `Microsoft.Extensions.Logging.Debug` 10.0.0.
+- Core: `CommunityToolkit.Mvvm` 8.4.2 y `sqlite-net-pcl` 1.11.285. `System.Security.Cryptography` solo para el verificador del PIN.
+- Tests: `xunit.v3` 3.2.2, `xunit.runner.visualstudio` 3.1.5 y `Microsoft.NET.Test.Sdk` 18.12.0.
 - XAML con generación de código (`MauiXamlInflator=SourceGen`), `Nullable` e `ImplicitUsings` activados.
 
 ## 2. Estructura del repositorio
@@ -49,7 +50,7 @@ Vault_Maui/
 ├── CLAUDE.md                    instrucciones del proyecto para el agente
 ├── estructura.md                este documento
 ├── Vault.slnx                   solución (incluye también documentos y harness)
-├── .gitignore                   .vs/
+├── .gitignore                   .vs/, bin/, obj/, *.user
 ├── .claude/
 │   ├── settings.json            permisos
 │   └── commands/                sdd-spec, sdd-plan, sdd-tasks, sdd-implement
@@ -62,27 +63,26 @@ Vault_Maui/
 │   ├── architecture.md          capas, plataformas, datos
 │   ├── conventions.md           código, errores, accesibilidad, localización, tests
 │   └── decisions/               0000-template, 0001, 0002
-└── Vault/                       app MAUI
-    ├── Vault.csproj
-    ├── .gitignore               bin/, obj/, .vs/, *.user
-    ├── MauiProgram.cs           arranque, fuentes, logging de depuración
-    ├── App.xaml(.cs)            recursos globales y ventana principal
-    ├── AppShell.xaml(.cs)       navegación Shell, una sola ruta: MainPage
-    ├── MainPage.xaml(.cs)       pantalla de la plantilla
-    ├── Platforms/               Android, Windows
-    ├── Properties/              launchSettings.json
-    └── Resources/               AppIcon, Fonts, Images, Raw, Splash, Styles
+├── Vault/                       app MAUI
+│   ├── Vault.csproj
+│   ├── .gitignore               bin/, obj/, .vs/, *.user
+│   ├── MauiProgram.cs           arranque, fuentes, DI, logging de depuración
+│   ├── App.xaml(.cs)            recursos globales y ventana principal
+│   ├── AppShell.xaml(.cs)       navegación Shell, ruta provisional
+│   ├── Views/                   PlaceholderPage
+│   ├── Services/                ShellNavigationService
+│   ├── Platforms/               Android, Windows
+│   ├── Properties/              launchSettings.json
+│   └── Resources/               AppIcon, Fonts, Splash, Styles
+├── Vault.Core/                  net10.0, sin MAUI: Services (INavigationService, AppRoutes)
+└── Vault.Tests/                 net10.0, xUnit
 ```
 
 `bin/`, `obj/`, `.vs/` y `*.user` son locales y no forman parte del código.
 
 ### Objetivo (ADR-0001)
 
-```
-Vault/            app MAUI: Views, Services de plataforma, Platforms, Resources
-Vault.Core/       net10.0, sin MAUI: Models, Services, ViewModels, Resources/Strings
-Vault.Tests/      net10.0, xUnit
-```
+`Vault.Core` reunirá además Models, ViewModels y Resources/Strings a medida que avancen las specs.
 
 ## 3. Arquitectura
 
@@ -227,10 +227,10 @@ Desde la raíz del repo.
 | Compilar Android | `dotnet build Vault/Vault.csproj -f net10.0-android` |
 | Ejecutar en Windows | `dotnet run --project Vault/Vault.csproj -f net10.0-windows10.0.19041.0` |
 | Ejecutar en Android | `dotnet build Vault/Vault.csproj -t:Run -f net10.0-android` |
-| Tests (cuando exista el proyecto) | `dotnet test Vault.Tests/Vault.Tests.csproj` |
+| Tests | `dotnet test Vault.Tests/Vault.Tests.csproj` |
 | Vulnerabilidades | `dotnet list <proyecto> package --vulnerable --include-transitive` |
 
-Según `CLAUDE.md`, los dos comandos de compilación se verificaron el 2026-12-02 con el SDK 11.0.100; los de ejecución no se han probado.
+Según `CLAUDE.md`, compilación y tests se verificaron el 2026-12-03 con el SDK 11.0.100; los comandos de ejecución no se han probado.
 
 ### Controles: qué es automático y qué no
 
@@ -356,18 +356,10 @@ Cambia el nombre en el índice. Sin cambios en disco. El nombre no se registra e
 
 ## 6. Pendientes detectados
 
-### La plantilla no cumple la constitución
+### Antes de seguir
 
-| Hallazgo | Archivo | Principio |
-|---|---|---|
-| Permisos `INTERNET` y `ACCESS_NETWORK_STATE` | `Vault/Platforms/Android/AndroidManifest.xml` | §1 |
-| `android:allowBackup="true"` | `Vault/Platforms/Android/AndroidManifest.xml` | §1 |
-
-### Antes de la primera feature
-
-- Revisar y aprobar las specs, empezando por la 001.
-- Crear `Vault.Core` y `Vault.Tests` (spec 001). Hasta entonces el paso de tests de `/sdd-implement` no puede ejecutarse, así que deben ser las primeras tareas.
-- Corregir el manifiesto Android y sustituir `ApplicationId` (`com.companyname.vault`), también en la spec 001.
+- Confirmar las verificaciones manuales de la spec 001 (`tasks.md`) y pasarla a `Implementada`.
+- Revisar y aprobar la spec 002.
 
 ### Para automatizar más (opcional)
 

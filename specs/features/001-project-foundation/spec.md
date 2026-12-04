@@ -42,9 +42,9 @@ No guarda datos. Aplica la constitución §1 y §6.
 
 ## Criterios de aceptación
 
-- [ ] **CA-01** (test): Dado el ensamblado `Vault.Core`, cuando se inspeccionan sus referencias, entonces ninguna empieza por `Microsoft.Maui`. (RN-01)
-- [ ] **CA-02** (test): Dada la solución, cuando se ejecuta `dotnet test Vault.Tests/Vault.Tests.csproj`, entonces se ejecuta al menos un test y todos pasan. (RN-02)
-- [ ] **CA-03** (test): Dado un ViewModel de prueba y un `INavigationService` falso, cuando ejecuta una navegación, entonces el falso recibe la ruta pedida. (RN-04)
+- [x] **CA-01** (test): Dado el ensamblado `Vault.Core`, cuando se inspeccionan sus referencias, entonces ninguna empieza por `Microsoft.Maui`. (RN-01)
+- [x] **CA-02** (test): Dada la solución, cuando se ejecuta `dotnet test Vault.Tests/Vault.Tests.csproj`, entonces se ejecuta al menos un test y todos pasan. (RN-02)
+- [x] **CA-03** (test): Dado un ViewModel de prueba y un `INavigationService` falso, cuando ejecuta una navegación, entonces el falso recibe la ruta pedida. (RN-04)
 - [ ] **CA-04** (manual, Android y Windows): Dados los proyectos con los paquetes, cuando se ejecuta `dotnet list <proyecto> package --vulnerable --include-transitive` en cada uno, entonces no se informa ninguna vulnerabilidad y las versiones son fijas y estables. (RN-03)
 - [ ] **CA-05** (manual, Android y Windows): Dada la solución, cuando se compila para los dos targets, entonces ambas compilaciones terminan sin errores ni advertencias nuevas.
 - [ ] **CA-06** (manual, Android y Windows): Dada la app instalada, cuando se abre, entonces muestra solo la pantalla provisional. (RN-08)

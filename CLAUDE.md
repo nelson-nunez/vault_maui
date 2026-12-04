@@ -9,7 +9,7 @@ App .NET MAUI para ocultar fotos, videos y archivos en el dispositivo, organizad
 - SQLite con `sqlite-net-pcl` (índice en claro), verificador del PIN con `System.Security.Cryptography`, tests con xUnit.
 - Textos de usuario en español e inglés.
 
-**Estado actual**: solo existe la plantilla MAUI en `Vault/`. `Vault.Core`, `Vault.Tests` y los paquetes todavía no existen; spec 001 `Aprobada` y en desarrollo; 002–020 en `Borrador`.
+**Estado actual**: base creada (`Vault`, `Vault.Core`, `Vault.Tests`); la app muestra solo una pantalla provisional. Spec 001 `Aprobada`, con las tareas hechas y verificaciones manuales pendientes; 002–020 en `Borrador`.
 
 ## Estructura
 
@@ -17,7 +17,7 @@ App .NET MAUI para ocultar fotos, videos y archivos en el dispositivo, organizad
 Vault.slnx
 CLAUDE.md
 estructura.md         resumen de app, arquitectura, harness y redacción de specs
-.gitignore            raíz; Vault/.gitignore cubre bin/ y obj/
+.gitignore            raíz: .vs/, bin/, obj/, *.user
 .claude/settings.json permisos
 .claude/commands/     comandos del flujo SDD
 specs/
@@ -30,8 +30,8 @@ docs/
   conventions.md      código, errores, accesibilidad, localización, tests
   decisions/          ADR
 Vault/                app MAUI: Views, servicios de plataforma, Platforms/, Resources/
-Vault.Core/           (pendiente) Models, Services, ViewModels
-Vault.Tests/          (pendiente) xUnit
+Vault.Core/           net10.0 sin MAUI: Models, Services, ViewModels
+Vault.Tests/          xUnit
 ```
 
 ## Comandos
@@ -44,9 +44,9 @@ Desde la raíz del repo.
 | Compilar Android | `dotnet build Vault/Vault.csproj -f net10.0-android` |
 | Ejecutar en Windows | `dotnet run --project Vault/Vault.csproj -f net10.0-windows10.0.19041.0` |
 | Ejecutar en Android (emulador o dispositivo) | `dotnet build Vault/Vault.csproj -t:Run -f net10.0-android` |
-| Tests (cuando exista `Vault.Tests`) | `dotnet test Vault.Tests/Vault.Tests.csproj` |
+| Tests | `dotnet test Vault.Tests/Vault.Tests.csproj` |
 
-Los dos comandos de compilación se verificaron el 2026-12-02 (SDK 11.0.100). Los de ejecución no se probaron todavía.
+Compilación y tests verificados el 2026-12-03 (SDK 11.0.100). Los comandos de ejecución no se probaron todavía.
 
 ## Git
 
