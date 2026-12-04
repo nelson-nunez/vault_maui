@@ -23,7 +23,7 @@
 		<ApplicationTitle>Vault</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.vault</ApplicationId>
+		<ApplicationId>com.vaultapp.hidden</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
