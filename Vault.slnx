@@ -94,6 +94,8 @@
     <File Path="specs/templates/plan.md" />
     <File Path="specs/templates/tasks.md" />
   </Folder>
+  <Project Path="Vault.Core/Vault.Core.csproj" />
+  <Project Path="Vault.Tests/Vault.Tests.csproj" />
   <Project Path="Vault/Vault.csproj">
     <Deploy Solution="Debug|*" />
   </Project>
