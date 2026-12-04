@@ -15,20 +15,84 @@
   <Folder Name="/docs/decisions/">
     <File Path="docs/decisions/0000-template.md" />
     <File Path="docs/decisions/0001-core-library-for-testing.md" />
-    <File Path="docs/decisions/0002-encryption-scheme.md" />
+    <File Path="docs/decisions/0002-hidden-storage-without-encryption.md" />
   </Folder>
   <Folder Name="/Elementos de la solución/">
     <File Path="CLAUDE.md" />
     <File Path="estructura.md" />
+    <File Path="PROMPT-definir-specs-vault.md" />
   </Folder>
   <Folder Name="/specs/">
     <File Path="specs/constitution.md" />
+    <File Path="specs/roadmap.md" />
   </Folder>
   <Folder Name="/specs/features/" />
+  <Folder Name="/specs/features/001-project-foundation/">
+    <File Path="specs/features/001-project-foundation/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/002-settings-localization-theme/">
+    <File Path="specs/features/002-settings-localization-theme/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/003-hidden-storage-engine/">
+    <File Path="specs/features/003-hidden-storage-engine/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/004-pin-setup-unlock/">
+    <File Path="specs/features/004-pin-setup-unlock/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/005-auto-lock/">
+    <File Path="specs/features/005-auto-lock/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/006-screen-privacy/">
+    <File Path="specs/features/006-screen-privacy/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/007-intrusion-log/">
+    <File Path="specs/features/007-intrusion-log/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/008-biometric-unlock/">
+    <File Path="specs/features/008-biometric-unlock/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/009-home-and-folders/">
+    <File Path="specs/features/009-home-and-folders/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/010-import-files/">
+    <File Path="specs/features/010-import-files/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/011-remove-originals-after-import/">
+    <File Path="specs/features/011-remove-originals-after-import/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/012-folder-view-sort-rename/">
+    <File Path="specs/features/012-folder-view-sort-rename/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/013-media-viewer/">
+    <File Path="specs/features/013-media-viewer/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/014-trash/">
+    <File Path="specs/features/014-trash/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/015-move-copy-files/">
+    <File Path="specs/features/015-move-copy-files/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/016-export/">
+    <File Path="specs/features/016-export/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/017-user-screen/">
+    <File Path="specs/features/017-user-screen/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/018-app-icon-switch/">
+    <File Path="specs/features/018-app-icon-switch/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/019-options-screen/">
+    <File Path="specs/features/019-options-screen/spec.md" />
+  </Folder>
+  <Folder Name="/specs/features/020-forgot-pin-reset/">
+    <File Path="specs/features/020-forgot-pin-reset/spec.md" />
+  </Folder>
   <Folder Name="/specs/templates/">
     <File Path="specs/templates/spec.md" />
     <File Path="specs/templates/plan.md" />
     <File Path="specs/templates/tasks.md" />
   </Folder>
-  <Project Path="Vault/Vault.csproj" />
+  <Project Path="Vault/Vault.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

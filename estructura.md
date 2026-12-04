@@ -1,23 +1,24 @@
 # Estructura de Vault
 
-Mapa del repositorio, de la arquitectura, del harness y de la forma de redactar specs. Refleja el estado al **2026-12-02**.
+Mapa del repositorio, de la arquitectura, del harness y de la forma de redactar specs. Refleja el estado al **2026-12-03**.
 
 Este documento resume; no manda. Si contradice a `specs/constitution.md`, `docs/`, `CLAUDE.md` o `.claude/`, valen esos archivos y hay que corregir este.
 
 ## 1. Descripción de la app
 
-Vault es una app .NET MAUI para **guardar contenido cifrado en el dispositivo**. No tiene backend ni usa la red.
+Vault es una app .NET MAUI para **ocultar fotos, videos y archivos en el dispositivo**. No tiene backend ni usa la red.
 
 | Aspecto | Definición |
 |---|---|
 | Funcionamiento | Todo offline. Sin telemetría, analítica ni anuncios |
-| Acceso | Contraseña maestra, sin recuperación. Biometría opcional, nunca la sustituye |
-| Contenido | Entradas con título, contenido y fechas, todo dentro del texto cifrado |
-| Cifrado | AES-256-GCM, con PBKDF2-HMAC-SHA256 o Argon2id como KDF |
-| Almacenamiento | SQLite local |
-| Bloqueo | Al pasar a segundo plano y por inactividad |
-| Idioma | Textos de usuario en español; código en inglés |
-| Fuera del alcance actual | Respaldo, exportación, importación y otros idiomas |
+| Acceso | PIN numérico, sin recuperación. Biometría opcional, nunca lo sustituye |
+| Contenido | Fotos, videos y archivos en carpetas lógicas, sin subcarpetas |
+| Protección | Ocultación, **sin cifrado** (ADR-0002) |
+| Almacenamiento | Carpeta oculta de la app e índice SQLite en claro |
+| Bloqueo | Segundo plano, pantalla apagada o sesión bloqueada, e inactividad |
+| Idioma | Textos de usuario en español e inglés; código en inglés |
+| Exportación | Dentro del alcance; restaura nombre y extensión |
+| Fuera del alcance actual | iOS, cifrado real, copia de seguridad, subcarpetas, notas de texto |
 
 ### Estado actual
 
@@ -28,15 +29,15 @@ Vault es una app .NET MAUI para **guardar contenido cifrado en el dispositivo**.
 | App `Vault/` | Plantilla MAUI sin modificar: pantalla "Hello, World!" con un contador |
 | `Vault.Core`, `Vault.Tests` | No existen |
 | `CommunityToolkit.Mvvm`, `sqlite-net-pcl`, xUnit | No instalados |
-| Specs en `specs/features/` | Ninguna |
-| ADR-0001 y ADR-0002 | `Propuesta`, sin aceptar |
+| Specs en `specs/features/` | 001–020 en `Borrador`; orden en `specs/roadmap.md` |
+| ADR | 0001 y 0002 `Aceptada` |
 | Git | Rama principal `main`, remoto `origin` en GitHub |
 
 ### Stack
 
 - .NET 10 y MAUI. Targets: `net10.0-android`, `net10.0-windows10.0.19041.0`. La app se enfoca solo en Android y Windows.
 - Paquetes referenciados hoy: `Microsoft.Maui.Controls` (`$(MauiVersion)`) y `Microsoft.Extensions.Logging.Debug` 10.0.0.
-- Previstos: `CommunityToolkit.Mvvm`, `sqlite-net-pcl`, `System.Security.Cryptography`, xUnit.
+- Previstos: `CommunityToolkit.Mvvm`, `sqlite-net-pcl`, xUnit. `System.Security.Cryptography` solo para el verificador del PIN.
 - XAML con generación de código (`MauiXamlInflator=SourceGen`), `Nullable` e `ImplicitUsings` activados.
 
 ## 2. Estructura del repositorio
@@ -54,8 +55,9 @@ Vault_Maui/
 │   └── commands/                sdd-spec, sdd-plan, sdd-tasks, sdd-implement
 ├── specs/
 │   ├── constitution.md          principios no negociables
+│   ├── roadmap.md               orden, dependencias y backlog
 │   ├── templates/               spec.md, plan.md, tasks.md
-│   └── features/                vacía
+│   └── features/                001 a 020
 ├── docs/
 │   ├── architecture.md          capas, plataformas, datos
 │   ├── conventions.md           código, errores, accesibilidad, localización, tests
@@ -90,7 +92,8 @@ Vault.Tests/      net10.0, xUnit
 graph LR
     App["Vault (app MAUI)"] --> Core["Vault.Core (net10.0)"]
     Tests["Vault.Tests (xUnit)"] --> Core
-    Core --> DB[("SQLite local")]
+    Core --> DB[("Índice SQLite")]
+    Core --> FS[("Carpeta oculta .vault")]
 ```
 
 `Vault.Core` no referencia MAUI. Por eso se puede probar sin emulador ni workloads de plataforma.
@@ -99,11 +102,11 @@ graph LR
 
 | Ubicación | Contiene | No va aquí |
 |---|---|---|
-| `Vault.Core/Models` | Entradas, cabecera del vault, filas persistidas | Lógica, tipos de MAUI |
-| `Vault.Core/Services` | Cifrado, KDF, repositorio, sesión, bloqueo | UI |
+| `Vault.Core/Models` | Archivos, carpetas, preferencias, filas persistidas | Lógica, tipos de MAUI |
+| `Vault.Core/Services` | Almacenamiento oculto, índice, PIN, sesión, bloqueo, preferencias | UI |
 | `Vault.Core/ViewModels` | `ObservableObject`, `[ObservableProperty]`, `[RelayCommand]` | `Shell`, `Application`, controles |
-| `Vault/Views` | XAML y code-behind mínimo | Reglas, datos, cifrado |
-| `Vault/Services` | Navegación, diálogos, rutas | Reglas de negocio |
+| `Vault/Views` | XAML y code-behind mínimo | Reglas, datos |
+| `Vault/Services` | Navegación, diálogos, rutas, selectores | Reglas de negocio |
 | `Vault/Platforms` | Código nativo | Reglas de negocio |
 
 Reglas:
@@ -114,23 +117,17 @@ Reglas:
 - Navegación Shell detrás de `INavigationService`; rutas en `AppShell`.
 - Sin Clean Architecture, mediadores ni repositorios genéricos.
 
-### Datos y cifrado (ADR-0002, propuesto)
+### Datos y ocultación (ADR-0002)
 
 ```mermaid
-graph TD
-    P["Contraseña maestra (NFC, UTF-8)"] -->|"PBKDF2, 600.000 iteraciones, salt 32 B"| KEK["Clave de cifrado de claves"]
-    KEK -->|"AES-256-GCM: envuelve"| DK["Clave de datos (32 B aleatorios)"]
-    DK -->|"HKDF-SHA256, salt nuevo por cifrado"| RK["Clave de registro"]
-    RK -->|"AES-256-GCM, nonce nuevo"| E["JSON: title, content, createdUtc, updatedUtc"]
+graph LR
+    O["Original"] -->|"1. copiar"| H[".vault/GUID.dat"]
+    H -->|"2. verificar tamaño"| I[("3. registrar en índice")]
+    I -->|"4. solo entonces"| D["borrar original"]
+    H -->|"exportar"| X["nombre y extensión originales"]
 ```
 
-| Tabla | Contenido |
-|---|---|
-| `VaultHeader` (una fila) | Versión de formato, algoritmo y parámetros del KDF, salt, clave de datos envuelta |
-| `VaultEntry` | `Id` (GUID), versión de formato, salt, nonce, ciphertext, tag |
-
-- La base vive en `FileSystem.AppDataDirectory`. Listar y ordenar se hace en memoria tras descifrar.
-- Cambiar la contraseña o el KDF solo vuelve a envolver la clave de datos.
+- Todo vive en `FileSystem.AppDataDirectory`. El PIN solo deja un verificador con salt en `SecureStorage`.
 - Migraciones secuenciales con `PRAGMA user_version`, en transacción, con copia previa del archivo y un test por versión. Una base de versión mayor que la conocida no se abre.
 
 ### Plataformas
@@ -147,10 +144,10 @@ Código por plataforma, por preferencia: interfaz en `Vault.Core` con implementa
 | § | Principio | En breve |
 |---|---|---|
 | 1 | Privacidad y offline-first | Sin envío de datos ni permisos de red; el vault no entra en backups del sistema |
-| 2 | Criptografía | AES-256-GCM, salt y nonce nuevos en cada cifrado, formato versionado, nada propio |
-| 3 | Secretos | La contraseña y la clave derivada no se persisten; nada sensible en logs |
-| 4 | Exposición en uso | Bloqueo, borrado de buffers, limpieza del portapapeles, protección ante capturas |
-| 5 | Integridad | Sin recuperación de contraseña; un error nunca destruye datos |
+| 2 | Ocultación y honestidad | Se oculta, no se cifra; los textos no prometen cifrado ni seguridad |
+| 3 | PIN y datos sensibles | Solo un verificador con salt en `SecureStorage`; nada sensible en logs |
+| 4 | Exposición en uso | Sesión obligatoria, bloqueo, límite de intentos, temporales borrados, protección ante capturas |
+| 5 | Integridad | Sin recuperación de PIN; un error nunca destruye datos |
 | 6 | Simplicidad | La solución más pequeña; cada dependencia se justifica y se revisa |
 
 Cambiar un principio exige modificar la constitución, un ADR y la aprobación del usuario.
@@ -160,9 +157,9 @@ Cambiar un principio exige modificar la constitución, un ADR y la aprobación d
 - Sufijos `XxxPage`, `XxxViewModel`, `IXxxService` / `XxxService`; métodos `Async` con `CancellationToken` si hacen I/O.
 - Un tipo público por archivo y namespaces de archivo. Fechas UTC con `TimeProvider`.
 - Errores esperables como resultado; fallos de integridad o almacenamiento como excepciones propias.
-- Textos en `Vault.Core/Resources/Strings/AppResources.resx`, sin literales en XAML ni ViewModels.
+- Textos en `Vault.Core/Resources/Strings/`: `AppResources.resx` (es) y `AppResources.en.resx`, sin literales en XAML ni ViewModels.
 - Accesibilidad con `SemanticProperties`; colores solo desde `Colors.xaml`.
-- Tests `Method_Scenario_Result`, dobles escritos a mano, vectores oficiales y casos negativos en cripto.
+- Tests `Method_Scenario_Result`, dobles escritos a mano y tests de integridad (fallos, cancelación, huérfanos).
 
 El detalle está en `docs/conventions.md`.
 
@@ -265,7 +262,7 @@ Máximo unas 2 páginas, en español.
 
 | Sección | Qué escribir |
 |---|---|
-| Encabezado | `Estado` (solo `Borrador`, `Aprobada` o `Implementada`) y `Fecha` |
+| Encabezado | `Estado` (solo `Borrador`, `Aprobada` o `Implementada`), `Fecha` y `Depende de` |
 | Problema y objetivo | Máximo 5 líneas |
 | Alcance | "Dentro" y "Fuera de alcance". El segundo es obligatorio |
 | Reglas y validaciones | `RN-01`, `RN-02`… una regla por ítem |
@@ -288,67 +285,59 @@ Máximo unas 2 páginas, en español.
 4. **Cubrir los fallos.** Entrada vacía, inválida, límite exacto, datos alterados, operación cancelada.
 5. **Resultado observable.** El "entonces" describe un estado, un valor devuelto, un texto o una navegación que se pueda comprobar.
 6. **Preferir `test`.** Reservar `manual` para XAML, renderizado y código de plataforma. Escribir los criterios contra `Vault.Core`.
-7. **Textos literales** de errores y advertencias, porque acaban en `AppResources.resx`.
+7. **Textos literales** de errores y advertencias en español e inglés, porque acaban en los `.resx`.
 8. **Estados de pantalla completos**: inicial, cargando, vacío, error y éxito, cuando existan.
-9. **Dependencias declaradas**: specs previas y ADR que deben estar aceptados.
+9. **Dependencias declaradas** en `Depende de`: specs previas y ADR que deben estar aceptados.
 10. **Sin preguntas abiertas al aprobar.** Una duda pendiente obliga al agente a detenerse o a suponer.
 11. **Features pequeñas.** Si no cabe en 2 páginas, dividirla.
 12. **No renumerar** `RN` ni `CA` ya referenciados.
 
 ### 5.5 Ejemplo ilustrativo
 
-No es una spec del proyecto y sus valores (longitud mínima, textos) son inventados para mostrar el nivel de detalle.
+No es una spec del proyecto y sus textos son inventados para mostrar el nivel de detalle.
 
 ```markdown
-# 001 — Create vault
+# 099 — Rename folder
 
 - **Estado**: Borrador
-- **Fecha**: 2026-12-02
+- **Fecha**: 2026-12-03
+- **Depende de**: 009
 
 ## Problema y objetivo
 
-La app no tiene vault. El usuario debe poder crear uno protegido con una contraseña maestra.
+El usuario no puede corregir el nombre de una carpeta.
 
 ## Alcance
 
 **Dentro**
-- Pantalla de creación y escritura de la cabecera del vault.
+- Renombrar una carpeta existente.
 
 **Fuera de alcance**
-- Desbloqueo, entradas, biometría y cambio de contraseña.
+- Crear, eliminar y mover carpetas.
 
 ## Reglas y validaciones
 
-- **RN-01**: la contraseña tiene 12 caracteres como mínimo.
-- **RN-02**: la confirmación coincide exactamente con la contraseña.
-- **RN-03**: sin aceptar la advertencia de no recuperación no se puede crear.
-- **RN-04**: si ya existe un vault, no se sobrescribe.
+- **RN-01**: el nombre tiene de 1 a 50 caracteres.
+- **RN-02**: el nombre es único sin distinguir mayúsculas.
 
 ## Pantallas
 
-- Crear vault: contraseña, confirmación, casilla de advertencia y botón "Crear".
-  Errores en texto: "La contraseña debe tener al menos 12 caracteres.",
-  "Las contraseñas no coinciden.", "No se pudo crear el vault."
+- Diálogo «Renombrar»: campo con el nombre actual y botones «Guardar» y «Cancelar».
+  Errores: "Escribe un nombre de 1 a 50 caracteres." / "Enter a name of 1 to 50 characters.",
+  "Ya existe una carpeta con ese nombre." / "A folder with that name already exists."
 
 ## Seguridad y datos
 
-Crea `VaultHeader` en formato v1 (ADR-0002, que debe estar aceptado).
+Cambia el nombre en el índice. Sin cambios en disco. El nombre no se registra en logs.
 
 ## Criterios de aceptación
 
-- [ ] **CA-01** (test): Dado un dispositivo sin vault, cuando se crea con una contraseña
-      de 12 caracteres, confirmada y con la advertencia aceptada, entonces existe una
-      sola fila `VaultHeader` con versión 1.
-- [ ] **CA-02** (test): Dada una contraseña de 11 caracteres, cuando se intenta crear,
-      entonces se devuelve el error de longitud y no se escribe nada.
-- [ ] **CA-03** (test): Dada una confirmación distinta, cuando se intenta crear,
-      entonces se devuelve el error de coincidencia y no se escribe nada.
-- [ ] **CA-04** (test): Dada la advertencia sin aceptar, cuando se evalúa el comando
-      "Crear", entonces no puede ejecutarse.
-- [ ] **CA-05** (test): Dado un vault existente, cuando se intenta crear otro,
-      entonces se devuelve error y la cabecera no cambia.
-- [ ] **CA-06** (manual, Windows y Android): Dado un lector de pantalla activo, cuando
-      aparece un error de validación, entonces se anuncia.
+- [ ] **CA-01** (test): Dado un nombre de 50 caracteres, cuando se guarda, entonces
+      el índice contiene el nombre nuevo.
+- [ ] **CA-02** (test): Dado un nombre de 0 o 51 caracteres, cuando se guarda, entonces
+      se devuelve el error de longitud y el nombre no cambia.
+- [ ] **CA-03** (test): Dada una carpeta «Viajes», cuando se renombra otra a «viajes»,
+      entonces se devuelve el error de duplicado y el nombre no cambia.
 
 ## Preguntas abiertas
 
@@ -376,9 +365,9 @@ Crea `VaultHeader` en formato v1 (ADR-0002, que debe estar aceptado).
 
 ### Antes de la primera feature
 
-- Aceptar o cambiar ADR-0001 y ADR-0002, incluida la elección entre PBKDF2 y Argon2id.
-- Crear `Vault.Core` y `Vault.Tests`. Hasta entonces el paso de tests de `/sdd-implement` no puede ejecutarse, así que deben ser las primeras tareas.
-- Sustituir `ApplicationId` (`com.companyname.vault`).
+- Revisar y aprobar las specs, empezando por la 001.
+- Crear `Vault.Core` y `Vault.Tests` (spec 001). Hasta entonces el paso de tests de `/sdd-implement` no puede ejecutarse, así que deben ser las primeras tareas.
+- Corregir el manifiesto Android y sustituir `ApplicationId` (`com.companyname.vault`), también en la spec 001.
 
 ### Para automatizar más (opcional)
 
@@ -387,6 +376,5 @@ Crea `VaultHeader` en formato v1 (ADR-0002, que debe estar aceptado).
 | Hook que bloquee cambios de código sin spec `Aprobada` | La regla principal deja de depender solo del agente |
 | Integración continua con compilación, tests y revisión de vulnerabilidades | Verificación independiente de la sesión |
 | Comando de verificación de una spec | Cruce sistemático de `RN`, `CA`, tests y constitución |
-| Campo "Depende de" en la plantilla de spec | Orden explícito entre features |
 
 La aprobación de specs y las comprobaciones manuales siguen siendo del usuario: el flujo no está pensado para ejecutarse sin él.

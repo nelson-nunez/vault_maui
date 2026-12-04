@@ -6,16 +6,17 @@ Estructura objetivo, todavía no creada (ADR-0001).
 
 | Dónde | Contenido | No va aquí |
 |---|---|---|
-| `Vault.Core/Models` | Entradas, cabecera del vault, filas persistidas | Lógica, tipos de MAUI |
-| `Vault.Core/Services` | Interfaces e implementaciones: cifrado, KDF, repositorio, sesión, bloqueo | UI |
+| `Vault.Core/Models` | Archivos, carpetas, preferencias, filas persistidas | Lógica, tipos de MAUI |
+| `Vault.Core/Services` | Interfaces e implementaciones: almacenamiento oculto, índice, PIN, sesión, bloqueo, preferencias | UI |
 | `Vault.Core/ViewModels` | `ObservableObject`, `[ObservableProperty]`, `[RelayCommand]` | `Shell`, `Application`, controles |
-| `Vault/Views` | Páginas XAML y su code-behind mínimo | Reglas, acceso a datos, cifrado |
-| `Vault/Services` | Implementaciones con APIs de MAUI: navegación, diálogos, rutas | Reglas de negocio |
+| `Vault/Views` | Páginas XAML y su code-behind mínimo | Reglas, acceso a datos |
+| `Vault/Services` | Implementaciones con APIs de MAUI: navegación, diálogos, rutas, selectores | Reglas de negocio |
 | `Vault/Platforms` | Código nativo de cada plataforma | Reglas de negocio |
 
 - Todo se registra en `MauiProgram.cs`. Servicios con estado de sesión: singleton. Páginas y ViewModels: transient.
 - Navegación Shell detrás de `INavigationService`; las rutas se registran en `AppShell`.
 - Sin capas adicionales (nada de Clean Architecture, mediadores ni repositorios genéricos).
+- El motor de almacenamiento accede a disco a través de una abstracción del sistema de archivos, sustituible en tests.
 
 ## Plataformas
 
@@ -32,20 +33,30 @@ Código por plataforma, por orden de preferencia:
 
 ## Datos
 
-Una base SQLite en `FileSystem.AppDataDirectory`. Esquema y formato criptográfico: ADR-0002.
+Modelo de ocultación, sin cifrado (ADR-0002). Todo bajo `FileSystem.AppDataDirectory`.
 
-- `VaultHeader` (una fila): versión de formato, algoritmo y parámetros del KDF, salt, clave de datos envuelta (nonce, ciphertext, tag).
-- `VaultEntry`: `Id` (GUID), versión de formato, salt, nonce, ciphertext, tag. Título, contenido y fechas van **dentro** del ciphertext.
-- Listar y ordenar se hace en memoria tras descifrar.
+| Dato | Dónde |
+|---|---|
+| Archivos importados | `.vault/<GUID de 32 hex>.dat`, copia sin transformar |
+| Miniaturas | Dentro de `.vault/`, máximo 256 px por lado |
+| `.nomedia` | `.vault/.nomedia`. En Windows, además, atributo oculto |
+| Índice | SQLite en claro: `FileId`, nombre original, extensión, MIME, tamaño, fechas, `FolderId`, `DeletedUtc` |
+| Carpetas | Solo en el índice; sin subcarpetas ni directorios en disco |
+| Verificador del PIN | `SecureStorage` |
+
+### Flujos
+
+- **Importar**: copiar a `.vault/` → verificar tamaño → registrar en el índice → borrar el original si corresponde. Si falla un paso, el original queda intacto.
+- **Exportar**: copiar desde `.vault/` al destino elegido con el nombre y la extensión originales.
+- **Arranque**: borrar copias incompletas (`.tmp`) y temporales. Los `.dat` sin fila en el índice (huérfanos) se conservan. Las reglas exactas las fija cada spec.
 
 ## Versionado y migraciones
 
-- Esquema: `PRAGMA user_version`. Formato criptográfico: columna de versión en cada fila.
+- Esquema: `PRAGMA user_version`.
 - Migraciones secuenciales (N → N+1) en código, cada una en una transacción y con un test que parte de una base de la versión anterior.
-- Antes de migrar se copia el archivo; la copia (que sigue cifrada) se borra si la migración termina bien.
+- Antes de migrar se copia el archivo de la base; la copia se borra si la migración termina bien.
 - Una base con versión mayor que la conocida no se abre ni se modifica.
-- Una migración que exija volver a cifrar se ejecuta después de desbloquear.
 
-## Respaldo, exportación e importación
+## Respaldo
 
-Fuera del alcance actual. Requiere su propia spec.
+La exportación de archivos está dentro del alcance (hoja de ruta). La copia de seguridad del vault completo está fuera y requiere su propia spec.

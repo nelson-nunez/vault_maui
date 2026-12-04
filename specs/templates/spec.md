@@ -2,6 +2,7 @@
 
 - **Estado**: Borrador <!-- Borrador | Aprobada | Implementada; solo el valor -->
 - **Fecha**: AAAA-MM-DD
+- **Depende de**: — <!-- números de specs y ADR requeridos, o — -->
 
 ## Problema y objetivo
 

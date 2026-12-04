@@ -1,11 +1,11 @@
 # ADR-0001: Biblioteca `Vault.Core` separada de la app
 
-- **Estado**: Propuesta
+- **Estado**: Aceptada
 - **Fecha**: 2026-12-02
 
 ## Contexto
 
-`Vault/Vault.csproj` solo tiene targets de plataforma. Un proyecto de tests `net10.0` no puede referenciarlo, y los servicios de cifrado y los ViewModels deben probarse con xUnit.
+`Vault/Vault.csproj` solo tiene targets de plataforma. Un proyecto de tests `net10.0` no puede referenciarlo, y los servicios de almacenamiento, PIN y bloqueo y los ViewModels deben probarse con xUnit.
 
 ## Decisión
 
@@ -15,7 +15,7 @@ Tres proyectos: `Vault` (app MAUI), `Vault.Core` (biblioteca `net10.0` con `Mode
 
 - Los tests corren sin emulador ni workloads de plataforma.
 - Todo uso de MAUI desde un ViewModel necesita una interfaz.
-- La criptografía se prueba en el runtime de escritorio; el comportamiento en cada plataforma se verifica a mano.
+- El almacenamiento y el verificador del PIN se prueban en el runtime de escritorio; el comportamiento en cada plataforma se verifica a mano.
 
 ## Alternativas descartadas
 

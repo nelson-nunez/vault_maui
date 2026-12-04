@@ -2,18 +2,19 @@
 
 ## Código
 
-- Código y nombres en inglés; documentos y textos de usuario en español.
+- Código y nombres en inglés; documentos en español; textos de usuario en español e inglés.
 - `Nullable` activado, sin advertencias nuevas.
 - Sufijos: `XxxPage`, `XxxViewModel`, `IXxxService` / `XxxService`. Métodos asíncronos terminan en `Async` y reciben `CancellationToken` si hacen I/O.
 - Un tipo público por archivo; namespace igual a la carpeta; namespaces de archivo (`namespace X;`).
 - Legibilidad antes que brevedad: nombres completos, un paso por línea, métodos con una sola intención.
 - XAML con bindings compilados (`x:DataType`).
 - Fechas en UTC mediante `TimeProvider`.
-- El KDF y el acceso a disco no bloquean el hilo de UI.
+- El hash del PIN y el acceso a disco no bloquean el hilo de UI.
+- Los archivos se copian por flujos, sin cargarlos enteros en memoria.
 
 ## Errores
 
-- Fallos esperables (contraseña incorrecta, validación) se devuelven como resultado, no como excepción.
+- Fallos esperables (PIN incorrecto, validación) se devuelven como resultado, no como excepción.
 - Fallos de integridad o de almacenamiento lanzan excepciones propias. No se capturan para ignorarlos.
 - El usuario ve un mensaje comprensible, sin detalles internos. El log registra tipo de error e identificadores, nunca datos (constitución §3).
 
@@ -25,13 +26,16 @@
 
 ## Localización
 
-- Textos de usuario en `Vault.Core/Resources/Strings/AppResources.resx` (español, idioma por defecto). Sin literales en XAML ni en ViewModels.
+- Textos de usuario en `Vault.Core/Resources/Strings/`: `AppResources.resx` (español, recurso neutro) y `AppResources.en.resx` (inglés). Sin literales en XAML ni en ViewModels.
+- Idioma por defecto: el del sistema si es español o inglés; si no, inglés.
+- Todo texto nuevo se añade en los dos idiomas. Un test comprueba que ambos archivos tienen las mismas claves.
+- Vocabulario según constitución §2.
 - Añadir idiomas está fuera de alcance, pero no debe requerir cambiar código.
 
 ## Tests
 
 - xUnit en `Vault.Tests`, nombres `Method_Scenario_Result`. Cada criterio `CA-xx` automatizable tiene al menos un test.
-- Se testea: cifrado, KDF, repositorio (con SQLite real en un archivo temporal), sesión, bloqueo (con `TimeProvider` falso) y ViewModels. Dobles escritos a mano.
-- Vectores de prueba tomados de la fuente oficial y citados en el test: AES-GCM (NIST CAVP), PBKDF2-HMAC-SHA256 (RFC 7914 §11), HKDF-SHA256 (RFC 5869, apéndice A).
-- Casos negativos obligatorios en cripto: contraseña errónea, ciphertext, tag, nonce o datos asociados alterados.
+- Se testea: motor de almacenamiento (con sistema de archivos falso), índice y migraciones (con SQLite real en un archivo temporal), PIN, sesión, bloqueo (con `TimeProvider` falso) y ViewModels. Dobles escritos a mano.
+- Tests de integridad obligatorios: copia incompleta o de tamaño distinto, fallo de E/S en cada paso de la importación, cancelación y huérfanos. En todos, el original queda intacto.
+- Verificador del PIN: PIN correcto, incorrecto, salt distinto en cada creación y comprobación de que el PIN no se persiste.
 - No se testea con xUnit: XAML, renderizado ni código de `Platforms/`. Se comprueba a mano y se anota en `tasks.md` plataforma, pasos y resultado.

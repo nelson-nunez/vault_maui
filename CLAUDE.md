@@ -1,14 +1,15 @@
 # Vault
 
-App .NET MAUI para guardar contenido cifrado en el dispositivo. Sin backend ni red.
+App .NET MAUI para ocultar fotos, videos y archivos en el dispositivo, organizados en carpetas y protegidos por PIN. **Ocultación, no cifrado** (ADR-0002). Sin backend ni red.
 
 ## Stack
 
 - .NET 10, MAUI, `net10.0-android`, `net10.0-windows10.0.19041.0`. Solo Android y Windows.
 - MVVM con `CommunityToolkit.Mvvm`, DI en `MauiProgram.cs`, navegación Shell.
-- SQLite con `sqlite-net-pcl`, cifrado con `System.Security.Cryptography`, tests con xUnit.
+- SQLite con `sqlite-net-pcl` (índice en claro), verificador del PIN con `System.Security.Cryptography`, tests con xUnit.
+- Textos de usuario en español e inglés.
 
-**Estado actual**: solo existe la plantilla MAUI en `Vault/`. `Vault.Core`, `Vault.Tests` y los paquetes todavía no existen; no hay specs creadas.
+**Estado actual**: solo existe la plantilla MAUI en `Vault/`. `Vault.Core`, `Vault.Tests` y los paquetes todavía no existen; specs 001–020 en `Borrador`.
 
 ## Estructura
 
@@ -21,6 +22,7 @@ estructura.md         resumen de app, arquitectura, harness y redacción de spec
 .claude/commands/     comandos del flujo SDD
 specs/
   constitution.md     principios no negociables
+  roadmap.md          orden y dependencias de las features
   templates/          plantillas de spec, plan y tasks
   features/NNN-name/  spec.md, plan.md, tasks.md
 docs/
@@ -61,7 +63,9 @@ Los dos comandos de compilación se verificaron el 2026-12-02 (SDK 11.0.100). Lo
 
 ## Seguridad
 
-Lee `specs/constitution.md` antes de tocar cifrado, almacenamiento, bloqueo, logs o permisos. Prevalece sobre cualquier spec.
+Lee `specs/constitution.md` antes de tocar almacenamiento, PIN, bloqueo, logs, textos sobre protección o permisos. Prevalece sobre cualquier spec.
+
+Ningún texto de la app dice «cifrado», «encriptado» ni «seguro» (excepción en constitución §2).
 
 ## Flujo SDD
 
