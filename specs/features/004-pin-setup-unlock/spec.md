@@ -1,6 +1,6 @@
 # 004 — Creación del PIN y desbloqueo
 
-- **Estado**: Borrador
+- **Estado**: Aprobada
 - **Fecha**: 2026-12-03
 - **Depende de**: 002, 003, ADR-0002
 
@@ -84,8 +84,9 @@ Verificador en `SecureStorage`. Contador y fin de espera persistidos, sin datos 
 
 ## Preguntas abiertas
 
-- Escalada: se propone subir un escalón cada 5 fallos (RN-07), no en cada fallo posterior al 5.º.
-- El estado «verificador no disponible» no tiene salida hasta la spec 020.
+- Ninguna. Resueltas por el usuario el 2026-12-07:
+  - Escalada: se sube un escalón cada 5 fallos (RN-07), no en cada fallo posterior al 5.º.
+  - El estado «verificador no disponible» no tiene salida hasta la spec 020.
 
 ## Riesgos para el plan
 
