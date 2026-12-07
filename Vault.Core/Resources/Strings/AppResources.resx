@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackgroundColor_Default" xml:space="preserve">
+    <value>Predeterminado</value>
+  </data>
+  <data name="BackgroundColor_Gray" xml:space="preserve">
+    <value>Gris</value>
+  </data>
+  <data name="BackgroundColor_Blue" xml:space="preserve">
+    <value>Azul</value>
+  </data>
+  <data name="BackgroundColor_Green" xml:space="preserve">
+    <value>Verde</value>
+  </data>
+  <data name="BackgroundColor_Yellow" xml:space="preserve">
+    <value>Amarillo</value>
+  </data>
+  <data name="BackgroundColor_Orange" xml:space="preserve">
+    <value>Naranja</value>
+  </data>
+  <data name="BackgroundColor_Pink" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="BackgroundColor_Purple" xml:space="preserve">
+    <value>Violeta</value>
+  </data>
+  <data name="Placeholder_Subtitle" xml:space="preserve">
+    <value>Pantalla provisional</value>
+  </data>
+  <data name="Placeholder_CurrentColor" xml:space="preserve">
+    <value>Color de fondo: {0}</value>
+  </data>
+  <data name="Placeholder_ChangeLanguage" xml:space="preserve">
+    <value>Cambiar idioma</value>
+  </data>
+  <data name="Placeholder_ChangeTheme" xml:space="preserve">
+    <value>Cambiar tema</value>
+  </data>
+  <data name="Placeholder_ChangeColor" xml:space="preserve">
+    <value>Cambiar color</value>
+  </data>
+</root>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackgroundColor_Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="BackgroundColor_Gray" xml:space="preserve">
+    <value>Gray</value>
+  </data>
+  <data name="BackgroundColor_Blue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="BackgroundColor_Green" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="BackgroundColor_Yellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="BackgroundColor_Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="BackgroundColor_Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="BackgroundColor_Purple" xml:space="preserve">
+    <value>Purple</value>
+  </data>
+  <data name="Placeholder_Subtitle" xml:space="preserve">
+    <value>Temporary screen</value>
+  </data>
+  <data name="Placeholder_CurrentColor" xml:space="preserve">
+    <value>Background color: {0}</value>
+  </data>
+  <data name="Placeholder_ChangeLanguage" xml:space="preserve">
+    <value>Change language</value>
+  </data>
+  <data name="Placeholder_ChangeTheme" xml:space="preserve">
+    <value>Change theme</value>
+  </data>
+  <data name="Placeholder_ChangeColor" xml:space="preserve">
+    <value>Change color</value>
+  </data>
+</root>
