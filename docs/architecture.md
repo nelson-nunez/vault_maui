@@ -43,6 +43,7 @@ Modelo de ocultación, sin cifrado (ADR-0002). Todo bajo `FileSystem.AppDataDire
 | Índice | SQLite en claro: `FileId`, nombre original, extensión, MIME, tamaño, fechas, `FolderId`, `DeletedUtc` |
 | Carpetas | Solo en el índice; sin subcarpetas ni directorios en disco |
 | Verificador del PIN | `SecureStorage` |
+| Preferencias de apariencia (idioma, tema, color de fondo) | `Preferences` de MAUI detrás de `IPreferencesStore`; claves `settings.*` |
 
 ### Flujos
 

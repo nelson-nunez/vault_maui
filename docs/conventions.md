@@ -28,6 +28,7 @@
 
 - Textos de usuario en `Vault.Core/Resources/Strings/`: `AppResources.resx` (español, recurso neutro) y `AppResources.en.resx` (inglés). Sin literales en XAML ni en ViewModels.
 - Idioma por defecto: el del sistema si es español o inglés; si no, inglés.
+- En XAML, los textos se enlazan al `Localizer` para que cambien de idioma sin reiniciar: `{Binding [Clave], Source={StaticResource Localizer}, x:DataType=services:Localizer}`. En ViewModels, se piden al `Localizer` inyectado y se vuelven a notificar cuando cambia.
 - Todo texto nuevo se añade en los dos idiomas. Un test comprueba que ambos archivos tienen las mismas claves.
 - Vocabulario según constitución §2.
 - Añadir idiomas está fuera de alcance, pero no debe requerir cambiar código.
