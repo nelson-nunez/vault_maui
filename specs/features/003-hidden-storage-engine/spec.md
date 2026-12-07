@@ -1,6 +1,6 @@
 # 003 — Motor de almacenamiento oculto
 
-- **Estado**: Borrador
+- **Estado**: Aprobada
 - **Fecha**: 2026-12-03
 - **Depende de**: 001, ADR-0001, ADR-0002
 
