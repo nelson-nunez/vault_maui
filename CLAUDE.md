@@ -9,7 +9,7 @@ App .NET MAUI para ocultar fotos, videos y archivos en el dispositivo, organizad
 - SQLite con `sqlite-net-pcl` (índice en claro), verificador del PIN con `System.Security.Cryptography`, tests con xUnit.
 - Textos de usuario en español e inglés.
 
-**Estado actual**: base creada (`Vault`, `Vault.Core`, `Vault.Tests`); la app muestra solo una pantalla provisional. Spec 001 `Aprobada`, con las tareas hechas y verificaciones manuales pendientes; 002–020 en `Borrador`.
+**Estado actual**: base creada (`Vault`, `Vault.Core`, `Vault.Tests`); la app muestra solo una pantalla provisional. Spec 001 `Aprobada`, con las tareas hechas y verificaciones manuales pendientes; 002 `Aprobada`, con plan y tareas; 003 `Aprobada`; 004–020 en `Borrador`.
 
 ## Estructura
 

@@ -1,6 +1,6 @@
 # 002 — Preferencias, idioma y tema
 
-- **Estado**: Borrador
+- **Estado**: Aprobada
 - **Fecha**: 2026-12-03
 - **Depende de**: 001
 
@@ -69,5 +69,6 @@ Preferencias no sensibles. Aquí no se guardan el PIN ni su verificador.
 
 ## Preguntas abiertas
 
-- Colores: la paleta y sus valores son una propuesta.
-- Idioma: se propone ofrecer solo «Español» y «English», sin opción para volver a «Sistema» tras elegir.
+- Ninguna. Resueltas por el usuario el 2026-12-07:
+  - Colores: se adopta la paleta de la tabla con sus valores.
+  - Idioma: solo «Español» y «English»; elegido uno, no hay opción para volver a «Sistema».

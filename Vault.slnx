@@ -34,6 +34,8 @@
   </Folder>
   <Folder Name="/specs/features/002-settings-localization-theme/">
     <File Path="specs/features/002-settings-localization-theme/spec.md" />
+    <File Path="specs/features/002-settings-localization-theme/plan.md" />
+    <File Path="specs/features/002-settings-localization-theme/tasks.md" />
   </Folder>
   <Folder Name="/specs/features/003-hidden-storage-engine/">
     <File Path="specs/features/003-hidden-storage-engine/spec.md" />

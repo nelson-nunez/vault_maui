@@ -29,7 +29,7 @@ Vault es una app .NET MAUI para **ocultar fotos, videos y archivos en el disposi
 | App `Vault/` | Pantalla provisional «Vault», navegación Shell y DI |
 | `Vault.Core`, `Vault.Tests` | Creados; `INavigationService`, rutas y 2 tests |
 | `CommunityToolkit.Mvvm`, `sqlite-net-pcl`, xUnit | Instalados |
-| Specs en `specs/features/` | 001 `Aprobada`, verificaciones manuales pendientes; 002–020 en `Borrador`; orden en `specs/roadmap.md` |
+| Specs en `specs/features/` | 001 `Aprobada`, verificaciones manuales pendientes; 002 `Aprobada`, con plan y tareas; 003 `Aprobada`; 004–020 en `Borrador`; orden en `specs/roadmap.md` |
 | ADR | 0001 y 0002 `Aceptada` |
 | Git | Rama principal `main`, remoto `origin` en GitHub |
 
