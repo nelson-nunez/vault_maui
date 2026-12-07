@@ -1,13 +1,39 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:services="clr-namespace:Vault.Core.Services;assembly=Vault.Core"
+             xmlns:viewmodels="clr-namespace:Vault.Core.ViewModels;assembly=Vault.Core"
              x:Class="Vault.Views.PlaceholderPage"
+             x:DataType="viewmodels:PlaceholderViewModel"
              Title="Vault">
 
-    <Label Text="Vault"
-           Style="{StaticResource Headline}"
-           HorizontalOptions="Center"
-           VerticalOptions="Center"
-           SemanticProperties.HeadingLevel="Level1" />
+    <VerticalStackLayout Spacing="16"
+                         Padding="24"
+                         HorizontalOptions="Center"
+                         VerticalOptions="Center">
+
+        <Label Text="Vault"
+               Style="{StaticResource Headline}"
+               HorizontalOptions="Center"
+               SemanticProperties.HeadingLevel="Level1" />
+
+        <Label Text="{Binding [Placeholder_Subtitle], Source={StaticResource Localizer}, x:DataType=services:Localizer}"
+               Style="{StaticResource SubHeadline}"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding CurrentColorText}"
+               HorizontalOptions="Center" />
+
+        <!-- Controles provisionales de la spec 002 para verificar CA-11 hasta la pantalla Usuario (017). -->
+        <Button Text="{Binding [Placeholder_ChangeLanguage], Source={StaticResource Localizer}, x:DataType=services:Localizer}"
+                Command="{Binding CycleLanguageCommand}" />
+
+        <Button Text="{Binding [Placeholder_ChangeTheme], Source={StaticResource Localizer}, x:DataType=services:Localizer}"
+                Command="{Binding CycleThemeCommand}" />
+
+        <Button Text="{Binding [Placeholder_ChangeColor], Source={StaticResource Localizer}, x:DataType=services:Localizer}"
+                Command="{Binding CycleColorCommand}" />
+
+    </VerticalStackLayout>
 
 </ContentPage>

@@ -1,5 +1,7 @@
+using System.Globalization;
 using Microsoft.Extensions.Logging;
 using Vault.Core.Services;
+using Vault.Core.ViewModels;
 using Vault.Services;
 using Vault.Views;
 
@@ -9,6 +11,9 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
+        // Antes de aplicar ningún idioma: después, CurrentUICulture ya no refleja el del sistema.
+        var systemCulture = CultureInfo.CurrentUICulture;
+
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
@@ -19,7 +24,14 @@ public static class MauiProgram
             });
 
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
+        builder.Services.AddSingleton<IPreferencesStore, MauiPreferencesStore>();
+        builder.Services.AddSingleton<ISettingsService>(services =>
+            new SettingsService(services.GetRequiredService<IPreferencesStore>(), systemCulture));
+        builder.Services.AddSingleton<Localizer>();
+        builder.Services.AddSingleton<AppearanceService>();
+
         builder.Services.AddTransient<AppShell>();
+        builder.Services.AddTransient<PlaceholderViewModel>();
         builder.Services.AddTransient<PlaceholderPage>();
 
 #if DEBUG
