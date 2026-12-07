@@ -1,6 +1,6 @@
 # 006 — Protección ante capturas
 
-- **Estado**: Borrador
+- **Estado**: Aprobada
 - **Fecha**: 2026-12-03
 - **Depende de**: 004
 
