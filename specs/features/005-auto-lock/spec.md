@@ -1,6 +1,6 @@
 # 005 — Bloqueo automático
 
-- **Estado**: Borrador
+- **Estado**: Aprobada
 - **Fecha**: 2026-12-03
 - **Depende de**: 004
 
@@ -21,7 +21,7 @@ Una sesión abierta deja el contenido expuesto si el usuario se va. La app se bl
 - **RN-01**: en Android, apagar la pantalla bloquea de inmediato.
 - **RN-02**: en Windows, bloquear la sesión del sistema bloquea de inmediato.
 - **RN-03**: los bloqueos de RN-01 y RN-02 no son configurables.
-- **RN-04**: el retardo de segundo plano es inmediato (por defecto), 30 s, 1 min o 5 min. En Windows, segundo plano significa ventana minimizada.
+- **RN-04**: el retardo de segundo plano es inmediato (por defecto), 30 s, 1 min o 5 min. En Windows, segundo plano significa ventana minimizada o sin foco porque otra ventana pasó a primer plano.
 - **RN-05**: al volver de segundo plano, si transcurrió el retardo o más, la app se bloquea antes de mostrar contenido.
 - **RN-06**: sin interacción (toque, clic o tecla) durante el tiempo de inactividad, la app se bloquea. Valores: 1, 5 (por defecto) o 15 min.
 - **RN-07**: la reproducción de video y las operaciones con barra de progreso cuentan como actividad.
@@ -57,14 +57,16 @@ Los `test` usan `TimeProvider` y fuentes de eventos falsas.
 - [ ] **CA-09** (test): Dada una operación en curso, cuando se bloquea, entonces recibe cancelación, la sesión termina y la ruta es la de bloqueo; al desbloquear, la principal. (RN-12, 13, 14)
 - [ ] **CA-10** (test): Dados tiempos guardados o desconocidos, cuando se recrea el servicio, entonces devuelve los guardados o los valores por defecto. (RN-15)
 - [ ] **CA-11** (manual, Android): Dada la app abierta, cuando se apaga la pantalla, o se va al inicio y se vuelve, entonces pide el PIN y las recientes no devuelven a contenido. (RN-01, 05)
-- [ ] **CA-12** (manual, Windows): Dada la app abierta, cuando se usa Win+L o se minimiza, entonces pide el PIN; cambiar de ventana sin minimizar no bloquea. (RN-02, 04)
+- [ ] **CA-12** (manual, Windows): Dada la app abierta, cuando se usa Win+L, se minimiza o se cambia a otra ventana sin minimizar, entonces pide el PIN al volver con el retardo inmediato; abrir un selector de archivos de la app no bloquea. (RN-02, 04, 08)
 
 ## Preguntas abiertas
 
-- Opciones de inactividad: se propone 1, 5 y 15 min.
-- Windows: se propone que perder el foco sin minimizar no cuente como segundo plano.
+- Ninguna. Resueltas por el usuario el 2026-12-07:
+  - Inactividad: 1, 5 (por defecto) o 15 min.
+  - Windows: perder el foco frente a otra ventana cuenta como segundo plano (RN-04).
 
 ## Riesgos para el plan
 
+- Windows: distinguir la pérdida de foco frente a otra ventana de la causada por un diálogo o selector propio de la app (RN-08).
 - Detectar el bloqueo de sesión en Windows y la pantalla apagada en Android.
 - Un diálogo del sistema abandonado (salir a otra app desde él) solo queda cubierto por la pantalla y la inactividad.
