@@ -22,4 +22,9 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- CA-10 de la spec 002: la paleta se comprueba sobre el Colors.xaml de la app. -->
+    <None Include="..\Vault\Resources\Styles\Colors.xaml" Link="Styles\Colors.xaml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
